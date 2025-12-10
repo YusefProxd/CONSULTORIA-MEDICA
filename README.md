@@ -1,6 +1,19 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app) and integrated with [Supabase](https://supabase.com) for authentication.
 
 ## Getting Started
+
+### 1. Configurar Supabase
+
+1. Crea un proyecto en [Supabase](https://supabase.com/dashboard)
+2. Obtén tu URL del proyecto y la clave anónima (anon key)
+3. Crea un archivo `.env.local` en la raíz del proyecto con las siguientes variables:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your-project-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+```
+
+### 2. Ejecutar el servidor de desarrollo
 
 First, run the development server:
 
@@ -17,6 +30,37 @@ bun dev
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+
+## Características
+
+- ✅ Autenticación con Supabase
+- ✅ Página de login con diseño moderno
+- ✅ Página de registro
+- ✅ Middleware para protección de rutas
+- ✅ Manejo de sesiones del lado del servidor y cliente
+
+## Rutas disponibles
+
+- `/` - Página principal (protegida)
+- `/login` - Página de inicio de sesión
+- `/register` - Página de registro
+- `/auth/logout` - Endpoint para cerrar sesión (POST)
+
+## Estructura del proyecto
+
+```
+├── app/
+│   ├── login/          # Página de login
+│   ├── register/       # Página de registro
+│   ├── auth/logout/    # Endpoint de logout
+│   └── ...
+├── lib/
+│   └── supabase/       # Clientes de Supabase
+│       ├── client.ts   # Cliente para el navegador
+│       ├── server.ts   # Cliente para el servidor
+│       └── middleware.ts # Utilidades para middleware
+└── middleware.ts        # Middleware de Next.js para protección de rutas
+```
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
